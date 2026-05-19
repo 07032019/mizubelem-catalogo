@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo MIZUBELEM</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #0a2540;
+  --accent: #00b4d8;
+  --accent2: #0077b6;
+  --light: #f0f8ff;
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --border: #e2e8f0;
+  --header-h: 70px;
+  --green: #10b981;
+  --red: #ef4444;
+  --amber: #f59e0b;
+}
+body { font-family: 'DM Sans', sans-serif; background: #f5f9ff; color: var(--text); min-height: 100vh; }
+
+.marquee-bar { background: var(--accent2); color: #fff; font-size: 13px; font-family: 'Sora', sans-serif; font-weight: 600; letter-spacing: 0.04em; overflow: hidden; white-space: nowrap; padding: 8px 0; }
+.marquee-inner { display: inline-block; animation: marquee 30s linear infinite; }
+@keyframes marquee { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+header { background: var(--primary); height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.18); }
+.logo-area { display: flex; align-items: center; gap: 14px; }
+.logo-img { height: 46px; object-fit: contain; filter: brightness(0) invert(1); }
+.logo-text { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 22px; color: #fff; letter-spacing: 0.06em; }
+nav { display: flex; gap: 6px; align-items: center; }
+nav a { color: rgba(255,255,255,0.82); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 14px; border-radius: 20px; transition: all 0.2s; cursor: pointer; }
+nav a:hover, nav a.active { background: var(--accent); color: #fff; }
+.nav-dropdown { position: relative; }
+.nav-dropdown > a::after { content: ' \25BE'; font-size: 11px; opacity: 0.7; }
+.dropdown-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; min-width: 200px; box-shadow: 0 8px 32px rgba(0,0,0,0.13); overflow: hidden; z-index: 200; }
+.nav-dropdown:hover .dropdown-menu { display: block; }
+.dropdown-menu a { display: block; padding: 10px 18px; color: var(--text); background: transparent; font-size: 14px; border-bottom: 1px solid var(--border); transition: background 0.15s; border-radius: 0; }
+.dropdown-menu a:last-child { border-bottom: none; }
+.dropdown-menu a:hover { background: var(--light); color: var(--accent2); }
+
+.hero { background: linear-gradient(135deg, var(--primary) 0%, var(--accent2) 100%); padding: 60px 40px 50px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+.hero h1 { font-family: 'Sora', sans-serif; font-size: 42px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; }
+.hero p { font-size: 18px; opacity: 0.85; max-width: 560px; margin: 0 auto 28px; line-height: 1.6; }
+.hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero-badge { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 18px; border-radius: 20px; letter-spacing: 0.05em; }
+
+.category-strip { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 40px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; position: sticky; top: var(--header-h); z-index: 80; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.cat-pill { padding: 6px 16px; border-radius: 24px; border: 1.5px solid var(--border); background: #fff; color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+.cat-pill:hover { border-color: var(--accent); color: var(--accent2); }
+.cat-pill.active { background: var(--accent2); border-color: var(--accent2); color: #fff; font-weight: 600; }
+
+.search-bar { padding: 28px 40px 10px; max-width: 640px; }
+.search-wrap { position: relative; }
+.search-wrap input { width: 100%; padding: 11px 18px 11px 42px; border: 1.5px solid var(--border); border-radius: 28px; font-size: 15px; font-family: inherit; background: #fff; color: var(--text); outline: none; transition: border-color 0.2s; }
+.search-wrap input:focus { border-color: var(--accent); }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+.section { padding: 32px 40px 20px; }
+.section-title { font-family: 'Sora', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.section-title::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent) 0%, transparent 100%); border-radius: 2px; }
+.section-title-light { color: #fff; }
+.section-title-light::after { background: linear-gradient(90deg, var(--accent) 0%, transparent 100%); }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.product-card { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); overflow: hidden; transition: transform 0.22s, box-shadow 0.22s; cursor: pointer; display: flex; flex-direction: column; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,119,182,0.13); border-color: var(--accent); }
+.card-img-wrap { position: relative; background: #f8faff; aspect-ratio: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.product-card:hover .card-img-wrap img { transform: scale(1.04); }
+.badge-off { position: absolute; top: 10px; left: 10px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+.badge-sold { position: absolute; top: 10px; left: 10px; background: #6b7280; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+.badge-free { position: absolute; bottom: 10px; right: 10px; background: var(--green); color: #fff; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+.card-body { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.card-cat { font-size: 11px; font-weight: 600; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.07em; }
+.card-name { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.stock-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.stock-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.sd-high { background: var(--green); }
+.sd-mid { background: var(--amber); }
+.sd-low { background: var(--red); }
+.sd-none { background: #9ca3af; }
+.sl-high { color: #065f46; font-size: 13px; font-weight: 600; }
+.sl-mid { color: #92400e; font-size: 13px; font-weight: 600; }
+.sl-low { color: #991b1b; font-size: 13px; font-weight: 600; }
+.sl-none { color: #6b7280; font-size: 13px; font-weight: 600; }
+
+.card-btn { margin-top: 10px; display: flex; gap: 8px; }
+.btn-view { flex: 1; padding: 9px; border-radius: 10px; border: 1.5px solid var(--accent2); background: transparent; color: var(--accent2); font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.18s; }
+.btn-view:hover { background: var(--accent2); color: #fff; }
+.btn-contact { padding: 9px 12px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background 0.18s; }
+.btn-contact:hover { background: var(--accent2); }
+
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(10,37,64,0.55); z-index: 500; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 20px; max-width: 600px; width: 94%; max-height: 90vh; overflow-y: auto; position: relative; animation: modalIn 0.22s ease; }
+@keyframes modalIn { from { transform: scale(0.93); opacity: 0; } }
+.modal-close { position: absolute; top: 14px; right: 16px; background: rgba(0,0,0,0.35); border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer; color: #fff; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 20px 20px 0 0; background: #f0f8ff; display: block; }
+.modal-body { padding: 24px; }
+.modal-cat { font-size: 12px; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.modal-name { font-family: 'Sora', sans-serif; font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 14px; line-height: 1.3; }
+.modal-stock-box { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 10px 14px; background: #f8faff; border-radius: 10px; border: 1px solid var(--border); }
+.modal-desc { font-size: 14px; color: #4b5563; line-height: 1.6; margin-bottom: 20px; }
+.modal-vend-title { font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700; color: var(--primary); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--light); }
+.vendor-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.vendor-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; transition: all 0.18s; }
+.vendor-row:hover { border-color: var(--accent); background: #f0f8ff; }
+.vendor-av { width: 44px; height: 44px; border-radius: 50%; background: var(--accent2); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #fff; flex-shrink: 0; }
+.vendor-inf { flex: 1; }
+.vendor-nm { font-size: 15px; font-weight: 600; color: var(--text); }
+.vendor-ci { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.btn-wpp { padding: 8px 14px; border-radius: 10px; border: none; background: #25d366; color: #fff; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background 0.18s; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+.btn-wpp:hover { background: #128c7e; }
+.modal-loja { width: 100%; padding: 13px; border-radius: 12px; border: 1.5px solid var(--accent2); background: transparent; color: var(--accent2); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.18s; text-decoration: none; }
+.modal-loja:hover { background: var(--accent2); color: #fff; }
+
+.vendors-section { background: var(--primary); padding: 56px 40px; }
+.vendors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.vbig-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 22px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.18s; }
+.vbig-card:hover { background: rgba(255,255,255,0.14); border-color: var(--accent); }
+.vbig-av { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #fff; flex-shrink: 0; }
+.vbig-nm { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.vbig-ci { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+.no-vend-msg { color: rgba(255,255,255,0.6); text-align: center; padding: 30px; font-size: 15px; }
+
+.admin-toggle { display: flex; align-items: center; gap: 8px; margin: 24px 40px 0; cursor: pointer; width: fit-content; }
+.admin-toggle input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--accent2); }
+.admin-toggle label { font-size: 13px; color: var(--muted); cursor: pointer; font-weight: 500; }
+.admin-panel { background: #fff; border: 2px dashed var(--border); border-radius: 16px; margin: 20px 40px; padding: 28px; }
+.admin-ttl { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.admin-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+.admin-form { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.fg input { padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; color: var(--text); outline: none; transition: border-color 0.2s; }
+.fg input:focus { border-color: var(--accent2); }
+.btn-add { padding: 10px 20px; border-radius: 10px; border: none; background: var(--accent2); color: #fff; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; height: 42px; transition: background 0.18s; }
+.btn-add:hover { background: var(--primary); }
+.vtable { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.vtable th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 8px 12px; border-bottom: 2px solid var(--border); }
+.vtable td { padding: 10px 12px; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.vtable tr:last-child td { border-bottom: none; }
+.btn-del { padding: 5px 12px; border-radius: 8px; border: 1px solid #fecaca; background: #fef2f2; color: #991b1b; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+.btn-del:hover { background: var(--red); color: #fff; border-color: var(--red); }
+.empty-row td { text-align: center; color: var(--muted); font-size: 14px; padding: 20px; }
+
+.contact-section { background: #0d1b2a; color: #fff; padding: 56px 40px; text-align: center; }
+.contact-section h2 { font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 700; margin-bottom: 10px; }
+.contact-section p { opacity: 0.7; margin-bottom: 28px; font-size: 16px; }
+.contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.contact-btn { padding: 12px 26px; border-radius: 28px; border: 2px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.08); color: #fff; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: all 0.18s; }
+.contact-btn:hover { background: var(--accent); border-color: var(--accent); }
+footer { background: #06101a; color: rgba(255,255,255,0.45); text-align: center; padding: 24px 40px; font-size: 13px; }
+footer a { color: var(--accent); text-decoration: none; }
+footer strong { color: rgba(255,255,255,0.8); }
+.no-results { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 16px; display: none; }
+
+@media (max-width: 700px) {
+  header { padding: 0 18px; }
+  nav a:not(.active) { display: none; }
+  nav a.nav-mob { display: flex; }
+  .hero { padding: 40px 20px 36px; }
+  .hero h1 { font-size: 28px; }
+  .category-strip { padding: 12px 16px; }
+  .section { padding: 24px 16px 12px; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+  .search-bar { padding: 18px 16px 4px; }
+  .admin-form { grid-template-columns: 1fr; }
+  .admin-panel, .admin-toggle { margin-left: 16px; margin-right: 16px; }
+  .vendors-section, .contact-section { padding: 36px 16px; }
+  .vendors-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="marquee-bar">
+  <span class="marquee-inner">
+    &#10022; A MIZU BELEM AGORA ESTA EM PORTEL! PROCURE O VENDEDOR AUTORIZADO BRUNO LOBO! &nbsp;&nbsp;&nbsp;
+    &#10022; FALE COM UM DE NOSSOS VENDEDORES AUTORIZADOS NA SUA REGIAO! &nbsp;&nbsp;&nbsp;
+    &#10022; CATALOGO OFICIAL MIZUBELEM &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<header>
+  <div class="logo-area">
+    <img class="logo-img" src="https://dcdn-us.mitiendanube.com/stores/005/434/649/themes/common/logo-1744653348-1731669541-c0d4a0819a97717ae71a0c7b82e37b5e1731669541-480-0.webp" alt="MIZUBELEM" onerror="this.style.display='none'">
+    <span class="logo-text">MIZUBELEM</span>
+  </div>
+  <nav>
+    <a onclick="showTab('catalogo')" class="active nav-mob" id="nav-cat">Catalogo</a>
+    <a onclick="showTab('vendedores')" class="nav-mob" id="nav-vend">Vendedores</a>
+    <a href="#contato">Contato</a>
+    <a href="https://mizubelem.com.br" target="_blank" style="background:rgba(0,180,216,0.2);color:var(--accent);">Loja Online</a>
+  </nav>
+</header>
+
+<div id="tab-catalogo">
+  <div class="hero">
+    <h1>Catalogo MIZUBELEM</h1>
+    <p>Explore nossos produtos e entre em contato com um vendedor autorizado da sua regiao.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">&#128230; Catalogo Oficial</span>
+      <span class="hero-badge">&#129309; Vendedores Autorizados</span>
+      <span class="hero-badge">&#128666; Frete Gratis em varios itens</span>
+    </div>
+  </div>
+
+  <div class="category-strip">
+    <div class="cat-pill active" onclick="filterCat('Todos')">Todos</div>
+    <div class="cat-pill" onclick="filterCat('Beleza')">Beleza</div>
+    <div class="cat-pill" onclick="filterCat('Saude')">Saude</div>
+    <div class="cat-pill" onclick="filterCat('Cozinha')">Cozinha</div>
+    <div class="cat-pill" onclick="filterCat('Banheiro')">Banheiro</div>
+    <div class="cat-pill" onclick="filterCat('Tecnologia')">Tecnologia</div>
+    <div class="cat-pill" onclick="filterCat('Audio')">Audio</div>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar produto..." oninput="doSearch()">
+    </div>
+  </div>
+
+  <div class="section" id="sec-dest">
+    <div class="section-title">Destaques</div>
+    <div class="product-grid" id="grid-dest"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title" id="all-title">Todos os Produtos</div>
+    <div class="product-grid" id="grid-all"></div>
+    <div class="no-results" id="no-results">Nenhum produto encontrado.</div>
+  </div>
+</div>
+
+<div id="tab-vend" style="display:none;">
+  <div class="hero" style="padding:50px 40px 40px;">
+    <h1>Nossos Vendedores</h1>
+    <p>Encontre um vendedor autorizado MIZUBELEM perto de voce e entre em contato para adquirir nossos produtos.</p>
+  </div>
+
+  <div class="admin-toggle">
+    <input type="checkbox" id="adminToggle" onchange="toggleAdmin()">
+    <label for="adminToggle">&#128295; Modo de administracao — cadastrar e remover vendedores</label>
+  </div>
+
+  <div class="admin-panel" id="adminPanel" style="display:none;">
+    <div class="admin-ttl">Cadastrar Novo Vendedor</div>
+    <div class="admin-sub">Adicione vendedores autorizados. Eles aparecerao nos produtos e na lista publica de vendedores.</div>
+    <div class="admin-form">
+      <div class="fg">
+        <label>Nome completo</label>
+        <input type="text" id="vNome" placeholder="Ex: Bruno Lobo">
+      </div>
+      <div class="fg">
+        <label>Cidade / Regiao</label>
+        <input type="text" id="vCidade" placeholder="Ex: Portel, PA">
+      </div>
+      <div class="fg">
+        <label>WhatsApp (com DDD)</label>
+        <input type="text" id="vTel" placeholder="Ex: 91999990000">
+      </div>
+      <button class="btn-add" onclick="addVendor()">+ Adicionar</button>
+    </div>
+    <table class="vtable">
+      <thead>
+        <tr>
+          <th>Nome</th><th>Cidade</th><th>WhatsApp</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="adminTbody"></tbody>
+    </table>
+  </div>
+
+  <div class="vendors-section">
+    <div class="section-title section-title-light">Vendedores Autorizados</div>
+    <div class="vendors-grid" id="vbig-grid"></div>
+  </div>
+</div>
+
+<div id="contato" class="contact-section">
+  <h2>Precisa de ajuda?</h2>
+  <p>Fale com a MIZUBELEM ou visite nossa loja online para mais informacoes.</p>
+  <div class="contact-links">
+    <a class="contact-btn" href="https://wa.me/559191234567" target="_blank">WhatsApp MIZUBELEM</a>
+    <a class="contact-btn" href="https://mizubelem.com.br" target="_blank">Loja Online</a>
+    <a class="contact-btn" href="https://mizubelem.com.br/contato/" target="_blank">Formulario de Contato</a>
+  </div>
+</div>
+
+<footer>
+  <p>&#169; 2026 <strong>MIZUBELEM</strong> &middot; CNPJ: 57.420.370/0001-03 &middot; Todos os direitos reservados &middot; <a href="https://mizubelem.com.br" target="_blank">Acessar Loja Online</a></p>
+  <p style="margin-top:6px;font-size:12px;">Catalogo informativo. Para compras, acesse a loja oficial ou contate um vendedor autorizado.</p>
+</footer>
+
+<div class="modal-overlay" id="modal" onclick="maybeClose(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <img class="modal-img" id="m-img" src="" alt="">
+    <div class="modal-body">
+      <div class="modal-cat" id="m-cat"></div>
+      <div class="modal-name" id="m-name"></div>
+      <div class="modal-stock-box" id="m-stock-box">
+        <div class="stock-dot" id="m-dot"></div>
+        <span style="font-size:13px;font-weight:600;color:var(--muted);">Disponibilidade:</span>
+        <span id="m-stock-txt" style="font-size:14px;font-weight:700;"></span>
+      </div>
+      <div class="modal-desc" id="m-desc"></div>
+      <div class="modal-vend-title" id="m-vtitle">Fale com um vendedor autorizado</div>
+      <div class="vendor-list" id="m-vlist"></div>
+      <a class="modal-loja" id="m-loja" href="#" target="_blank">Ver produto na loja online</a>
+    </div>
+  </div>
+</div>
+
+<script>
+var STORAGE_KEY = 'mizu_vendors_v2';
+var vendors = [];
+try {
+  var stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) vendors = JSON.parse(stored);
+} catch(e) {}
+if (vendors.length === 0) {
+  vendors = [{ id: 1, nome: 'Bruno Lobo', cidade: 'Portel, PA', tel: '91999990001' }];
+  saveVendors();
+}
+
+function saveVendors() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(vendors)); } catch(e) {}
+}
+
+var products = [
+  {id:1,name:'PURIFICADOR AS2',cat:'Saude',stock:12,off:16,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/purificador-as2.jpg',url:'https://mizubelem.com.br/produtos/purificador-as2/',desc:'Purificador de agua AS2 com tecnologia avancada de filtragem.',feat:true,sold:false},
+  {id:2,name:'FACILE C7',cat:'Beleza',stock:8,off:19,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/facile-c7.jpg',url:'https://mizubelem.com.br/produtos/facile-c7/',desc:'Aparelho FACILE C7. Disponivel na cor Branco.',feat:true,sold:false},
+  {id:3,name:'Fritadeira Elgin VISIO Digital 5L',cat:'Cozinha',stock:5,off:35,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/fritadeira-elgin.jpg',url:'https://mizubelem.com.br/produtos/fritadeira-eletrica-elgin-visio-digital-5l-com-timer-grelha-easy-clean-painel-touch-afj50-preta-127v/',desc:'Fritadeira eletrica 5L com timer, grelha Easy Clean e painel touch. 127V, cor preta.',feat:true,sold:false},
+  {id:4,name:'Headset Gamer HP DHE-8001U USB Preto',cat:'Tecnologia',stock:15,off:28,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/headset-hp.jpg',url:'https://mizubelem.com.br/produtos/headset-gamer-hp-conexao-usb-dhe-8001u-preto/',desc:'Headset Gamer HP conexao USB, design ergonomico para games e chamadas.',feat:true,sold:false},
+  {id:5,name:'Filtro Purificador de Agua Universal',cat:'Banheiro',stock:30,off:23,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/filtro-purificador.jpg',url:'https://mizubelem.com.br/produtos/filtro-purificador-de-agua-universal-para-cozinha-banheiro-chuveiro-uso-domestico/',desc:'Filtro purificador universal para cozinha, banheiro, chuveiro e uso domestico.',feat:true,sold:false},
+  {id:6,name:'Cartao de Memoria Sandisk Ultra 32GB',cat:'Tecnologia',stock:20,off:32,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/sandisk-32gb.jpg',url:'https://mizubelem.com.br/produtos/cartao-de-memoria-sandisk-ultra-32gb/',desc:'Cartao Sandisk Ultra 32GB, alta velocidade de leitura.',feat:true,sold:false},
+  {id:7,name:'Suporte Ring Light para Selfie no Celular',cat:'Tecnologia',stock:18,off:29,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/ring-light-suporte.jpg',url:'https://mizubelem.com.br/produtos/suporte-de-camera-e-ring-light-para-selfie-no-celular/',desc:'Suporte com ring light para selfie. Cores: Azul claro, Branco, Preto e Rosa.',feat:true,sold:false},
+  {id:8,name:'Headphone Philips Bluetooth TAH1108BK',cat:'Audio',stock:0,off:13,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/philips-headphone.jpg',url:'https://mizubelem.com.br/produtos/headphone-philips-wireless-bluetooth-tah1108bk-55-preto/',desc:'Headphone Philips Wireless Bluetooth, cor Preto.',feat:true,sold:true},
+  {id:9,name:'Prancha Mondial Alisadora Tourmaline',cat:'Beleza',stock:10,off:19,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/prancha-mondial.jpg',url:'https://mizubelem.com.br/produtos/prancha-mondial-alisadora-tourmaline-ceramic-p-15-200c-bivolt/',desc:'Prancha alisadora Tourmaline Ceramic P-15, 200C, Bivolt.',feat:false,sold:false},
+  {id:10,name:'Microfone Lavalier Q8 Sem Fio',cat:'Tecnologia',stock:7,off:14,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/microfone-q8.jpg',url:'https://mizubelem.com.br/produtos/q8-clip-magnetico-profissional-sem-fio-microfone-de-lapela-cancelar-ruido-lavalier-mini-microfones-1y3ea/',desc:'Microfone lavalier sem fio com clip magnetico e cancelamento de ruido.',feat:false,sold:false},
+  {id:11,name:'Tripe Selfie 1,9m com Controle Remoto K50',cat:'Tecnologia',stock:9,off:14,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/tripe-selfie.jpg',url:'https://mizubelem.com.br/produtos/tripe-de-bastao-de-selfie-para-celular-de-19m-controle-remoto-integrado-portatil-k50-11r59/',desc:'Tripe bastao de selfie 1,9m com controle remoto integrado.',feat:false,sold:false},
+  {id:12,name:'Gravador 1080P Visao Noturna 1000mAh',cat:'Tecnologia',stock:4,off:14,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/gravador-1080p.jpg',url:'https://mizubelem.com.br/produtos/gravador-1080p-com-bateria-recarregavel-de-1000mah-visao-noturna-161e6/',desc:'Gravador Full HD 1080P com bateria recarregavel 1000mAh e visao noturna.',feat:false,sold:false},
+  {id:13,name:'Estabilizador Gimbal IA 3 Eixos',cat:'Tecnologia',stock:3,off:5,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/gimbal-ia.jpg',url:'https://mizubelem.com.br/produtos/estabilizador-de-celular-portatil-gimbal-facial-ia-tripe-dobravel-profissional-videos-3-eixos-1nku0/',desc:'Estabilizador portatil com rastreamento facial IA e tripe dobravel, 3 eixos.',feat:false,sold:false},
+  {id:14,name:'Fone Bluetooth M10 com Powerbank',cat:'Audio',stock:22,off:17,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/fone-m10.jpg',url:'https://mizubelem.com.br/produtos/fone-de-ouvido-sem-fio-m10-bluetooth-com-powerbank-microfone-cor-preto-prime-1m5n6/',desc:'Fone sem fio M10 Bluetooth com powerbank integrado e microfone.',feat:false,sold:false},
+  {id:15,name:'Tripe 1800m Rastreamento Facial AI 360',cat:'Tecnologia',stock:6,off:7,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/tripe-1800m.jpg',url:'https://mizubelem.com.br/produtos/tripe-1800m-estabilizador-com-rastreamento-facial-ai-gire-seu-telefone-360-188mq/',desc:'Tripe 1800m com rastreamento facial IA e rotacao 360 automatica.',feat:false,sold:false},
+  {id:16,name:'2 Microfones Lapela Sem Fio TIPO C',cat:'Tecnologia',stock:11,off:24,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/microfone-tipo-c.jpg',url:'https://mizubelem.com.br/produtos/conjunto-de-2-microfones-de-lapela-de-transmissao-microfone-sem-fio-tipo-c-1gzza/',desc:'Conjunto com 2 microfones lavalier sem fio Tipo C para transmissoes.',feat:false,sold:false},
+  {id:17,name:'KIT RING LIGHT 10 UNIDADES',cat:'Tecnologia',stock:2,off:32,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/kit-ring-light.jpg',url:'https://mizubelem.com.br/produtos/kit-ring-light-com-10-unidades-12raf/',desc:'Kit com 10 unidades de ring light para revendedores e estudios.',feat:false,sold:false},
+  {id:18,name:'Smartphone Poco C71 4+4GB 128GB Azul',cat:'Tecnologia',stock:5,off:8,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/poco-c71.jpg',url:'https://mizubelem.com.br/produtos/smartphone-poco-c71-44gb-ram-virtual-128gb-azul-3zi8f/',desc:'Poco C71 com 4+4GB RAM Virtual, 128GB, cor Azul.',feat:false,sold:false},
+  {id:19,name:'Samsung Galaxy A17 4G 128GB Camera 50MP',cat:'Tecnologia',stock:3,off:8,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/galaxy-a17.jpg',url:'https://mizubelem.com.br/produtos/celular-galaxy-a17-4g-tela-6-7-128gb-super-amoled-camera-tripla-50mp-samsung-cinza-q5e7u/',desc:'Galaxy A17 4G, tela 6.7 Super AMOLED, camera tripla 50MP, 128GB, Cinza.',feat:false,sold:false},
+  {id:20,name:'Motorola Moto G05 256GB 12GB RAM Verde',cat:'Tecnologia',stock:4,off:11,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/moto-g05.jpg',url:'https://mizubelem.com.br/produtos/smartphone-motorola-moto-g05-256gb-4g-lte-12gb-ram-boost-camera-50mp-ai-tela-6-7-verde-pgk1m/',desc:'Moto G05 256GB, 4G LTE, 12GB RAM Boost, camera 50MP AI, tela 6.7, Verde.',feat:false,sold:false},
+  {id:21,name:'Xiaomi POCO C85 4G 8GB/256GB NFC',cat:'Tecnologia',stock:2,off:6,free:true,img:'https://dcdn-us.mitiendanube.com/stores/005/434/649/products/poco-c85.jpg',url:'https://mizubelem.com.br/produtos/xiaomi-poco-c85-4g-8gb-256gb-nfc-original-android-15-tela-69-50mp-bateria-6000mah-versao-global-1fzsy/',desc:'POCO C85 4G 8GB/256GB NFC, Android 15, tela 6.9, 50MP, bateria 6000mAh, versao global.',feat:false,sold:false}
+];
+
+var curFilter = 'Todos', curSearch = '';
+
+function si(p) {
+  if (p.sold || p.stock === 0) return {cls:'none', dot:'sd-none', lbl:'sl-none', txt:'Esgotado'};
+  if (p.stock >= 15) return {cls:'high', dot:'sd-high', lbl:'sl-high', txt:'Disponivel (' + p.stock + ' un.)'};
+  if (p.stock >= 5)  return {cls:'mid',  dot:'sd-mid',  lbl:'sl-mid',  txt:'Ultimas unidades (' + p.stock + ' un.)'};
+  return {cls:'low', dot:'sd-low', lbl:'sl-low', txt:'Poucas unidades (' + p.stock + ' un.)'};
+}
+
+function buildCard(p) {
+  var s = si(p);
+  var fb = 'https://placehold.co/400x400/e0f2fe/0077b6?text=' + encodeURIComponent(p.name.substring(0,10));
+  return '<div class="product-card" onclick="openModal(' + p.id + ')">' +
+    '<div class="card-img-wrap">' +
+      '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.src=\'' + fb + '\'">' +
+      (p.sold || p.stock===0 ? '<span class="badge-sold">Esgotado</span>' : p.off ? '<span class="badge-off">' + p.off + '% OFF</span>' : '') +
+      (p.free && !p.sold && p.stock>0 ? '<span class="badge-free">Frete gratis</span>' : '') +
+    '</div>' +
+    '<div class="card-body">' +
+      '<div class="card-cat">' + p.cat + '</div>' +
+      '<div class="card-name">' + p.name + '</div>' +
+      '<div class="stock-row">' +
+        '<div class="stock-dot ' + s.dot + '"></div>' +
+        '<span class="' + s.lbl + '">' + s.txt + '</span>' +
+      '</div>' +
+      '<div class="card-btn">' +
+        '<button class="btn-view" onclick="event.stopPropagation();openModal(' + p.id + ')">Ver detalhes</button>' +
+        '<button class="btn-contact" onclick="event.stopPropagation();openModal(' + p.id + ')">Contatar</button>' +
+      '</div>' +
+    '</div></div>';
+}
+
+function render() {
+  var s = curSearch.toLowerCase().trim();
+  var filtered = products.filter(function(p) {
+    var mc = curFilter === 'Todos' || p.cat === curFilter;
+    var ms = !s || p.name.toLowerCase().includes(s) || p.cat.toLowerCase().includes(s) || p.desc.toLowerCase().includes(s);
+    return mc && ms;
+  });
+  var feat = filtered.filter(function(p){ return p.feat; });
+  var secD = document.getElementById('sec-dest');
+  document.getElementById('grid-dest').innerHTML = feat.map(buildCard).join('');
+  secD.style.display = (feat.length && curFilter==='Todos' && !s) ? '' : 'none';
+  document.getElementById('grid-all').innerHTML = filtered.map(buildCard).join('');
+  document.getElementById('all-title').textContent = curFilter==='Todos' ? 'Todos os Produtos' : curFilter;
+  document.getElementById('no-results').style.display = filtered.length ? 'none' : 'block';
+}
+
+function filterCat(cat) {
+  curFilter = cat; curSearch = '';
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.cat-pill').forEach(function(el){
+    el.classList.toggle('active', el.textContent.trim() === cat || (cat==='Todos' && el.textContent.trim()==='Todos'));
+  });
+  render(); return false;
+}
+
+function doSearch() {
+  curSearch = document.getElementById('searchInput').value;
+  curFilter = 'Todos';
+  document.querySelectorAll('.cat-pill').forEach(function(el){ el.classList.remove('active'); });
+  document.querySelectorAll('.cat-pill')[0].classList.add('active');
+  render();
+}
+
+function openModal(id) {
+  var p = products.find(function(x){ return x.id===id; });
+  if (!p) return;
+  var s = si(p);
+  var fb = 'https://placehold.co/800x450/e0f2fe/0077b6?text=' + encodeURIComponent(p.name.substring(0,15));
+  var img = document.getElementById('m-img');
+  img.src = p.img; img.onerror = function(){ this.src = fb; };
+  document.getElementById('m-cat').textContent = p.cat;
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-dot').className = 'stock-dot ' + s.dot;
+  var st = document.getElementById('m-stock-txt');
+  st.textContent = s.txt;
+  st.style.color = s.cls==='high'?'#065f46':s.cls==='mid'?'#92400e':s.cls==='low'?'#991b1b':'#6b7280';
+  document.getElementById('m-desc').textContent = p.desc;
+  document.getElementById('m-loja').href = p.url;
+
+  var vtitle = document.getElementById('m-vtitle');
+  var vlist = document.getElementById('m-vlist');
+  var colors = ['#0077b6','#00b4d8','#0a2540','#10b981','#f59e0b','#7c3aed','#db2777'];
+  if (vendors.length === 0) {
+    vtitle.style.display = 'none';
+    vlist.innerHTML = '<p style="font-size:13px;color:var(--muted);padding:8px 0;">Nenhum vendedor cadastrado. Acesse a loja online para comprar.</p>';
+  } else {
+    vtitle.style.display = '';
+    vlist.innerHTML = vendors.map(function(v, i){
+      var initials = v.nome.split(' ').map(function(w){ return w[0]; }).join('').substring(0,2).toUpperCase();
+      var msg = encodeURIComponent('Ola ' + v.nome + '! Vi o produto "' + p.name + '" no catalogo da MIZUBELEM e gostaria de mais informacoes.');
+      var bg = colors[i % colors.length];
+      return '<div class="vendor-row">' +
+        '<div class="vendor-av" style="background:' + bg + ';">' + initials + '</div>' +
+        '<div class="vendor-inf">' +
+          '<div class="vendor-nm">' + v.nome + '</div>' +
+          '<div class="vendor-ci">&#128205; ' + v.cidade + '</div>' +
+        '</div>' +
+        '<a class="btn-wpp" href="https://wa.me/55' + v.tel + '?text=' + msg + '" target="_blank">Contatar</a>' +
+      '</div>';
+    }).join('');
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function maybeClose(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+function showTab(tab) {
+  document.getElementById('tab-catalogo').style.display = tab==='catalogo' ? '' : 'none';
+  document.getElementById('tab-vend').style.display = tab==='vend' ? '' : 'none';
+  document.getElementById('nav-cat').classList.toggle('active', tab==='catalogo');
+  document.getElementById('nav-vend').classList.toggle('active', tab==='vend');
+  if (tab==='vend') { renderVbig(); renderAdminTable(); }
+}
+
+function toggleAdmin() {
+  var on = document.getElementById('adminToggle').checked;
+  document.getElementById('adminPanel').style.display = on ? '' : 'none';
+  if (on) renderAdminTable();
+}
+
+function addVendor() {
+  var nome = document.getElementById('vNome').value.trim();
+  var cidade = document.getElementById('vCidade').value.trim();
+  var tel = document.getElementById('vTel').value.trim().replace(/\D/g,'');
+  if (!nome || !cidade || !tel) { alert('Preencha todos os campos.'); return; }
+  vendors.push({ id: Date.now(), nome: nome, cidade: cidade, tel: tel });
+  saveVendors();
+  document.getElementById('vNome').value = '';
+  document.getElementById('vCidade').value = '';
+  document.getElementById('vTel').value = '';
+  renderAdminTable();
+  renderVbig();
+}
+
+function removeVendor(id) {
+  if (!confirm('Remover este vendedor?')) return;
+  vendors = vendors.filter(function(v){ return v.id !== id; });
+  saveVendors();
+  renderAdminTable();
+  renderVbig();
+}
+
+function renderAdminTable() {
+  var tbody = document.getElementById('adminTbody');
+  if (!tbody) return;
+  if (vendors.length === 0) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="4">Nenhum vendedor cadastrado.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = vendors.map(function(v){
+    return '<tr>' +
+      '<td><strong>' + v.nome + '</strong></td>' +
+      '<td>' + v.cidade + '</td>' +
+      '<td>' + v.tel + '</td>' +
+      '<td><button class="btn-del" onclick="removeVendor(' + v.id + ')">Remover</button></td>' +
+    '</tr>';
+  }).join('');
+}
+
+function renderVbig() {
+  var grid = document.getElementById('vbig-grid');
+  if (!grid) return;
+  var colors = ['#0077b6','#00b4d8','#10b981','#f59e0b','#7c3aed','#db2777','#0a2540'];
+  if (vendors.length === 0) {
+    grid.innerHTML = '<div class="no-vend-msg">Nenhum vendedor cadastrado. Ative o modo de administracao para adicionar.</div>';
+    return;
+  }
+  grid.innerHTML = vendors.map(function(v, i){
+    var initials = v.nome.split(' ').map(function(w){ return w[0]; }).join('').substring(0,2).toUpperCase();
+    var bg = colors[i % colors.length];
+    var msg2 = encodeURIComponent('Ola ' + v.nome + '! Vi o catalogo da MIZUBELEM e gostaria de mais informacoes sobre os produtos.');
+    return '<div class="vbig-card">' +
+      '<div class="vbig-av" style="background:' + bg + ';">' + initials + '</div>' +
+      '<div>' +
+        '<div class="vbig-nm">' + v.nome + '</div>' +
+        '<div class="vbig-ci">&#128205; ' + v.cidade + '</div>' +
+        '<a class="btn-wpp" href="https://wa.me/55' + v.tel + '?text=' + msg2 + '" target="_blank">Falar no WhatsApp</a>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+document.addEventListener('keydown', function(e){ if (e.key==='Escape') closeModal(); });
+
+document.getElementById('nav-vend').addEventListener('click', function(){ showTab('vend'); });
+document.getElementById('nav-cat').addEventListener('click', function(){ showTab('catalogo'); });
+
+render();
+</script>
+</body>
+</html>
